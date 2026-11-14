@@ -1,0 +1,151 @@
+:root {
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+a {
+    color: #2857a4;
+}
+
+.site-header {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 max(20px, calc((100% - 760px) / 2));
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.brand {
+    color: #222;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.page-container {
+    width: min(620px, calc(100% - 32px));
+    margin: 40px auto;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+.page-description {
+    margin: 0 0 24px;
+    color: #555;
+}
+
+.form-card {
+    padding: 24px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-wide {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #bfc3c9;
+    border-radius: 4px;
+    background: #fff;
+    font: inherit;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: 2px solid #8aaddd;
+    outline-offset: 1px;
+}
+
+.form-message {
+    color: #b42318;
+    font-size: 14px;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.button {
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button-primary {
+    color: #fff;
+    background: #2857a4;
+}
+
+.button-primary:hover {
+    background: #1d427f;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 520px) {
+    .site-header {
+        padding: 0 16px;
+    }
+
+    .page-container {
+        margin-top: 28px;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field-wide {
+        grid-column: auto;
+    }
+}

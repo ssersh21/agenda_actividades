@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar actividad</title>
+    <link rel="stylesheet" href="/registro.css">
+    <script src="/js/registro.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">Agenda de actividades</a>
+        <a href="/actividades">Ver actividades</a>
+    </header>
+
+    <main class="page-container">
+        <h1>Registrar actividad</h1>
+        <p class="page-description">Completa los datos para agregar una actividad a tu agenda.</p>
+
+        <section class="form-card">
+            <form id="activityForm" action="/api/actividades" method="post">
+                <div class="form-grid">
+                    <div class="field field-wide">
+                        <label for="nombre">Nombre de la actividad</label>
+                        <input type="text" id="nombre" name="nombre" maxlength="150"
+                            placeholder="Ej. Entregar proyecto" autocomplete="off" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="materia">Materia</label>
+                        <input type="text" id="materia" name="materia" maxlength="100"
+                            placeholder="Ej. Ciencias" autocomplete="off" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="prioridad">Prioridad</label>
+                        <select id="prioridad" name="prioridad" required>
+                            <option value="" selected disabled>Selecciona una prioridad</option>
+                            <option value="alta">Alta</option>
+                            <option value="media">Media</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+                <button class="button button-primary" id="submitButton" type="submit">
+                    Guardar actividad
+                </button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

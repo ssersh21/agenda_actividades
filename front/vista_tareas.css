@@ -1,0 +1,281 @@
+:root {
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: #f4f5f7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+a {
+    color: #2857a4;
+}
+
+.site-header {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 max(20px, calc((100% - 900px) / 2));
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.brand {
+    color: #222;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.page-container {
+    width: min(900px, calc(100% - 32px));
+    margin: 36px auto;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+.page-description {
+    margin: 0;
+    color: #555;
+}
+
+.button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button-primary {
+    color: #fff;
+    background: #2857a4;
+}
+
+.button-primary:hover {
+    background: #1d427f;
+}
+
+.activities-panel {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.panel-heading > span,
+.summary-line {
+    color: #555;
+    font-size: 13px;
+}
+
+.summary-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 14px 0;
+}
+
+.summary-line strong {
+    color: #222;
+}
+
+.filters {
+    display: flex;
+    margin-bottom: 14px;
+}
+
+.filters select {
+    width: min(230px, 100%);
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #bfc3c9;
+    border-radius: 4px;
+    background: #fff;
+    font: inherit;
+}
+
+.filters select:focus {
+    outline: 2px solid #8aaddd;
+    outline-offset: 1px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.view-message {
+    color: #b42318;
+    font-size: 14px;
+}
+
+.view-message:empty {
+    display: none;
+}
+
+.success-message {
+    color: #18794e;
+}
+
+.activity-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.activity-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid #e5e5e5;
+}
+
+.activity-main {
+    min-width: 0;
+}
+
+.activity-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.activity-title {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+
+.priority-badge {
+    padding: 3px 7px;
+    border-radius: 3px;
+    background: #eee;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.priority-alta {
+    color: #a32121;
+    background: #fbe9e9;
+}
+
+.priority-media {
+    color: #805100;
+    background: #fff3d6;
+}
+
+.priority-baja {
+    color: #21643e;
+    background: #e8f4ec;
+}
+
+.activity-subtitle {
+    margin: 0;
+    color: #555;
+    font-size: 13px;
+}
+
+.activity-actions {
+    display: flex;
+    align-items: center;
+}
+
+.delete-button {
+    min-height: 32px;
+    padding: 6px 10px;
+    border: 1px solid #b42318;
+    border-radius: 4px;
+    color: #a32121;
+    background: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #fbe9e9;
+}
+
+.delete-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.empty-state {
+    padding: 28px 0;
+    text-align: center;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+}
+
+.empty-state p {
+    color: #555;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activity-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activity-actions {
+        width: 100%;
+    }
+}

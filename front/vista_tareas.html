@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis actividades</title>
+    <link rel="stylesheet" href="/vista_tareas.css">
+    <script src="/js/vista_tareas.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">Agenda de actividades</a>
+    </header>
+
+    <main class="page-container">
+        <div class="page-heading">
+            <div>
+                <h1>Mis actividades</h1>
+                <p class="page-description">Consulta las actividades que registraste.</p>
+            </div>
+            <a class="button button-primary" href="/registro">← Regresar a registrar</a>
+        </div>
+
+        <section class="activities-panel" aria-labelledby="activities-title">
+            <div class="panel-heading">
+                <h2 id="activities-title">Actividades registradas</h2>
+                <span id="visibleCount">Cargando...</span>
+            </div>
+
+            <p class="summary-line">
+                Total: <strong id="totalCount">—</strong>
+                <span aria-hidden="true">|</span>
+                Prioridad alta: <strong id="highCount">—</strong>
+            </p>
+
+            <div class="filters">
+                <label>
+                    <span class="visually-hidden">Filtrar por prioridad</span>
+                    <select id="priorityFilter">
+                        <option value="">Todas las prioridades</option>
+                        <option value="alta">Prioridad alta</option>
+                        <option value="media">Prioridad media</option>
+                        <option value="baja">Prioridad baja</option>
+                    </select>
+                </label>
+            </div>
+
+            <p id="viewMessage" class="view-message" role="status" aria-live="polite"></p>
+            <div id="emptyState" class="empty-state" hidden>
+                <h3 id="emptyTitle">Aún no tienes actividades</h3>
+                <p id="emptyCopy">Agrega tu primera actividad y aparecerá aquí.</p>
+                <a class="button button-primary" href="/registro">Registrar actividad</a>
+            </div>
+            <ul id="activitiesList" class="activity-list" aria-live="polite"></ul>
+        </section>
+    </main>
+</body>
+</html>
