@@ -37,13 +37,19 @@ function crearActividadCard(activity) {
     const actions = document.createElement('div');
     actions.className = 'activity-actions';
 
+    const editLink = document.createElement('a');
+    editLink.className = 'edit-button';
+    editLink.href = `/registro?id=${activity.id}`;
+    editLink.textContent = 'Editar';
+    editLink.setAttribute('aria-label', `Editar ${activity.nombre}`);
+
     const removeButton = document.createElement('button');
     removeButton.className = 'delete-button';
     removeButton.type = 'button';
     removeButton.textContent = 'Eliminar';
     removeButton.setAttribute('aria-label', `Eliminar ${activity.nombre}`);
     removeButton.addEventListener('click', () => eliminarActividad(activity, removeButton));
-    actions.append(removeButton);
+    actions.append(editLink, removeButton);
 
     item.append(main, actions);
     return item;
@@ -86,9 +92,12 @@ async function cargarActividades() {
         actualizarResumen();
         renderizarActividades();
 
-        if (new URLSearchParams(window.location.search).has('registrada')) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('registrada') || params.has('actualizada')) {
             viewMessage.classList.add('success-message');
-            viewMessage.textContent = 'Actividad guardada correctamente.';
+            viewMessage.textContent = params.has('actualizada')
+                ? 'Actividad modificada correctamente.'
+                : 'Actividad guardada correctamente.';
             window.history.replaceState({}, '', '/actividades');
         }
     } catch (error) {
