@@ -26,17 +26,6 @@ app.get('/actividades', (req, res) => {
     res.sendFile(path.join(frontendPath, 'vista_tareas.html'));
 });
 
-app.use((req, res) => {
-    res.status(404).json({ error: 'Recurso no encontrado.' });
-});
-
-app.use((error, req, res, next) => {
-    console.error('Error al procesar la solicitud:', error);
-    const status = Number.isInteger(error.status) ? error.status : 500;
-    const message = status < 500 ? error.message : 'Ocurrió un error interno. Intenta de nuevo.';
-    res.status(status).json({ error: message });
-});
-
 async function iniciarServidor() {
     await inicializarBaseDeDatos();
     const port = Number(process.env.PORT) || 3000;

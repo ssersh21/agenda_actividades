@@ -26,26 +26,34 @@ function validarActividad(body) {
     return { nombre, materia, prioridad };
 }
 
-async function listar(req, res, next) {
+function responderError(res, error) {
+    if (error.status === 400) {
+        return res.status(400).json({ error: error.message });
+    }
+    console.error('Error al procesar la solicitud:', error);
+    res.status(500).json({ error: 'Ocurrió un error interno. Intenta de nuevo.' });
+}
+
+async function listar(req, res) {
     try {
         const actividades = await actividadModel.obtenerTodas();
         res.json(actividades);
     } catch (error) {
-        next(error);
+        responderError(res, error);
     }
 }
 
-async function registrar(req, res, next) {
+async function registrar(req, res) {
     try {
         const actividad = validarActividad(req.body || {});
         const id = await actividadModel.crear(actividad);
         res.status(201).json({ id, ...actividad });
     } catch (error) {
-        next(error);
+        responderError(res, error);
     }
 }
 
-async function borrar(req, res, next) {
+async function borrar(req, res) {
     try {
         if (!/^[1-9]\d*$/.test(req.params.id)) {
             throw errorDeValidacion('El identificador de la actividad no es válido.');
@@ -56,7 +64,7 @@ async function borrar(req, res, next) {
         }
         res.status(204).end();
     } catch (error) {
-        next(error);
+        responderError(res, error);
     }
 }
 
