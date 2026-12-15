@@ -1,5 +1,3 @@
-const LIMITE_CUERPO = 10 * 1024; 
-
 function crearError(statusCode, message) {
     const error = new Error(message);
     error.statusCode = statusCode;
@@ -14,24 +12,12 @@ function sendJson(response, statusCode, data) {
 function readJsonBody(request) {
     return new Promise(function(resolve, reject) {
         let body = '';
-        let demasiadoGrande = false;
 
         request.setEncoding('utf8');
         request.on('data', function(chunk) {
-            if (demasiadoGrande) {
-                return;
-            }
             body += chunk;
-            if (body.length > LIMITE_CUERPO) {
-                demasiadoGrande = true;
-                body = '';
-            }
         });
         request.on('end', function() {
-            if (demasiadoGrande) {
-                reject(crearError(413, 'Los datos enviados son demasiado grandes.'));
-                return;
-            }
             try {
                 resolve(body ? JSON.parse(body) : {});
             } catch {

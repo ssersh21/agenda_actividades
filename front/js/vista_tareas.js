@@ -61,7 +61,10 @@ function renderizarActividades() {
         !selectedPriority || activity.prioridad === selectedPriority
     );
 
-    activitiesList.replaceChildren(...filtered.map(crearActividadCard));
+    activitiesList.innerHTML = '';
+    for (const activity of filtered) {
+        activitiesList.appendChild(crearActividadCard(activity));
+    }
     visibleCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'actividad' : 'actividades'}`;
     emptyState.hidden = filtered.length !== 0;
 
@@ -98,7 +101,6 @@ async function cargarActividades() {
             viewMessage.textContent = params.has('actualizada')
                 ? 'Actividad modificada correctamente.'
                 : 'Actividad guardada correctamente.';
-            window.history.replaceState({}, '', '/actividades');
         }
     } catch (error) {
         activities = [];

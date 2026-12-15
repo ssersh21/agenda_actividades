@@ -36,7 +36,11 @@ activityForm.addEventListener('submit', async (event) => {
     formMessage.classList.remove('form-message-success');
     submitButton.disabled = true;
 
-    const activity = Object.fromEntries(new FormData(activityForm).entries());
+    const activity = {
+        nombre: document.querySelector('#nombre').value,
+        materia: document.querySelector('#materia').value,
+        prioridad: document.querySelector('#prioridad').value
+    };
     const url = editId ? `/api/actividades/${encodeURIComponent(editId)}` : '/api/actividades';
     const method = editId ? 'PUT' : 'POST';
 

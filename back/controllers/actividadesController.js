@@ -1,7 +1,7 @@
 const actividadModel = require('../models/actividad');
 const { crearError, sendJson, readJsonBody } = require('../utils/http');
 
-const prioridadesPermitidas = new Set(['alta', 'media', 'baja']);
+const prioridadesPermitidas = ['alta', 'media', 'baja'];
 
 function validarActividad(body) {
     const nombre = typeof body.nombre === 'string' ? body.nombre.trim() : '';
@@ -14,7 +14,7 @@ function validarActividad(body) {
     if (!materia || materia.length > 100) {
         throw crearError(400, 'La materia es obligatoria y debe tener máximo 100 caracteres.');
     }
-    if (!prioridadesPermitidas.has(prioridad)) {
+    if (!prioridadesPermitidas.includes(prioridad)) {
         throw crearError(400, 'Selecciona una prioridad válida.');
     }
 
@@ -30,14 +30,16 @@ async function registrar(request, response) {
     const body = await readJsonBody(request);
     const actividad = validarActividad(body || {});
     const id = await actividadModel.crear(actividad);
-    sendJson(response, 201, { id, ...actividad });
+    actividad.id = id;
+    sendJson(response, 201, actividad);
 }
 
 function validarId(id) {
-    if (!/^[1-9]\d*$/.test(id)) {
+    const numero = Number(id);
+    if (!Number.isInteger(numero) || numero <= 0) {
         throw crearError(400, 'El identificador de la actividad no es válido.');
     }
-    return Number(id);
+    return numero;
 }
 
 async function obtener(request, response, id) {
@@ -57,12 +59,12 @@ async function actualizar(request, response, id) {
         throw crearError(404, 'La actividad ya no existe.');
     }
     await actividadModel.actualizar(idActividad, actividad);
-    sendJson(response, 200, { id: idActividad, ...actividad });
+    actividad.id = idActividad;
+    sendJson(response, 200, actividad);
 }
 
 async function borrar(request, response, id) {
-    validarId(id);
-    const eliminada = await actividadModel.eliminar(Number(id));
+    const eliminada = await actividadModel.eliminar(validarId(id));
     if (!eliminada) {
         throw crearError(404, 'La actividad ya no existe.');
     }
